@@ -5,7 +5,7 @@
 A small Python command-line utility that looks up common DNS records for a domain and prints the results in the terminal.
 
 [![Python](https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![License](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
 
 ## Overview
 
@@ -72,7 +72,7 @@ Issues and pull requests are welcome. Please include clear reproduction steps fo
 
 ## License
 
-Distributed under the MIT License. See [LICENSE](LICENSE).
+Distributed under the GNU General Public License v3.0. See [LICENSE](LICENSE).
 
 
 ## Project resources
