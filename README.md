@@ -1,54 +1,73 @@
-# DNS Inspector
+# DNSInspector
 
-**DNS Inspector** es un script de Python que recopila información de DNS para un dominio específico. Este programa te permite obtener diversos tipos de registros DNS, facilitando la auditoría y análisis de la configuración de DNS de un dominio.
+A small Python command-line utility that looks up common DNS records for a domain and prints the results in the terminal.
 
-## Funciones
+[![Python](https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-- Recopila Registros DNS: Obtiene diferentes tipos de registros, incluyendo:
-  - Registros A (dirección IPv4)
-  - Registros AAAA (dirección IPv6)
-  - Registros CNAME (nombre canónico)
-  - Registros MX (intercambio de correo)
-  - Registros NS (servidores de nombres)
+## Overview
 
-## Requisitos
+DNSInspector performs DNS lookups for the following record types:
 
-- Python 3.x
-- La biblioteca `dnspython` debe estar instalada. Puedes instalarla con:
-  pip install dnspython
+| Record | Purpose |
+| --- | --- |
+| `A` | IPv4 addresses |
+| `AAAA` | IPv6 addresses |
+| `CNAME` | Canonical name |
+| `MX` | Mail exchangers and priorities |
+| `NS` | Authoritative name servers |
 
-## Cómo Usar
+It also attempts to resolve the domain to an IPv4 address using Python's standard `socket` module.
 
-1. **Descarga el script**: Clona o descarga este repositorio en tu máquina.
-2. **Ejecuta el script**:
-   ```
-   python dnsinspector.py
-   ```
-3. **Introduce el dominio**: Cuando se te solicite, ingresa el dominio del cual deseas recopilar información de DNS (por ejemplo, `example.com`).
+## Requirements
 
-## Ejemplo de Salida
+- Python 3
+- Internet access and a working DNS resolver
+- `dnspython`
 
-Al ejecutar el script, recibirás un informe similar al siguiente:
+Install the dependency:
+
+```bash
+python3 -m pip install dnspython
 ```
-Introduce el dominio para recopilar información de DNS (ejemplo.com): example.com  
-Dirección IP de example.com: 93.184.216.34
 
-Información de DNS recopilada:  
-A registros: ['93.184.216.34']  
-AAAA registros: []  
-CNAME registros: []  
-MX registros: []  
-NS registros: ['a.iana-servers.net.', 'b.iana-servers.net.']
+## Getting started
+
+```bash
+git clone https://github.com/S3RGI09/DNSInspector.git
+cd DNSInspector
+python3 dnsinspector.py
 ```
-## Notas
 
-- Este script debe usarse solo en tu propia máquina o en sistemas para los cuales tienes permiso explícito para escanear.
-- Asegúrate de tener permisos adecuados para acceder a la información de DNS del dominio que deseas investigar.
+Enter a domain when prompted, for example:
 
-## Contribuciones
+```text
+Introduce el dominio para recopilar información de DNS (ejemplo.com): example.com
+```
 
-Las contribuciones son bienvenidas. Si deseas mejorar este proyecto, no dudes en abrir un issue o enviar un pull request.
+The program prints the IPv4 resolution and the available records. A record type with no answer is displayed as empty.
 
-## Licencia
+## How it works
 
-Este proyecto está bajo la Licencia MIT. Consulta el archivo LICENSE para más detalles.
+DNSInspector uses `dnspython` to query each supported record type separately. It uses the system resolver configuration unless the environment or Python DNS library is configured otherwise.
+
+The tool is intentionally small: it does not perform zone transfers, subdomain enumeration, DNSSEC validation, recursive brute-force discovery or a full DNS security audit.
+
+## Limitations
+
+- The initial `socket.gethostbyname()` check requires an IPv4 resolution. A domain that is reachable only over IPv6 may fail this preliminary check.
+- DNS answers can vary by resolver, network, geography and time.
+- Empty results do not necessarily indicate a misconfiguration; the domain may simply not publish that record type.
+- This is an inspection utility, not a vulnerability scanner.
+
+## Responsible use
+
+DNS records are generally public information. Use the tool for domains you own, administer or are authorised to assess, and respect applicable policies and laws.
+
+## Contributing
+
+Issues and pull requests are welcome. Please include clear reproduction steps for bug reports.
+
+## License
+
+Distributed under the MIT License. See [LICENSE](LICENSE).
