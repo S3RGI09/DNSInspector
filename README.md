@@ -1,5 +1,7 @@
 # DNSInspector
 
+[![CI](https://github.com/S3RGI09/DNSInspector/actions/workflows/ci.yml/badge.svg)](https://github.com/S3RGI09/DNSInspector/actions/workflows/ci.yml)
+
 A small Python command-line utility that looks up common DNS records for a domain and prints the results in the terminal.
 
 [![Python](https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white)](https://www.python.org/)
@@ -71,3 +73,10 @@ Issues and pull requests are welcome. Please include clear reproduction steps fo
 ## License
 
 Distributed under the MIT License. See [LICENSE](LICENSE).
+
+
+## Project resources
+
+- [Changelog](CHANGELOG.md)
+- [Contributing guidelines](CONTRIBUTING.md)
+- [Security policy](SECURITY.md)
